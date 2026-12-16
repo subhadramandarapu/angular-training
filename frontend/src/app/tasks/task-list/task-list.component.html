@@ -1,0 +1,22 @@
+<main class="task-page">
+  <header class="page-header">
+    <h1>Team Task Tracker</h1>
+    <p>A simple place to keep track of the team's training tasks.</p>
+  </header>
+
+  <div class="task-layout">
+    <app-task-form (taskAdded)="addTask($event)" />
+
+    <section class="task-list" aria-labelledby="task-list-heading">
+      <h2 id="task-list-heading">Tasks</h2>
+
+      <div class="task-cards">
+        @for (task of tasks; track task.id) {
+          <app-task-card [task]="task" />
+        } @empty {
+          <p>No tasks yet. Add one using the form.</p>
+        }
+      </div>
+    </section>
+  </div>
+</main>

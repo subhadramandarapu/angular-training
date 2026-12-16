@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1rem;
+}
+
+mat-form-field {
+  width: 100%;
+}
