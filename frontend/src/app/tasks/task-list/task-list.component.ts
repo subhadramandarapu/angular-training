@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Task, TaskStatus } from '../task.model';
 import { TaskCardComponent } from '../task-card/task-card.component';
 import { TaskFormComponent } from '../task-form/task-form.component';
@@ -11,10 +11,10 @@ import { TaskFormComponent } from '../task-form/task-form.component';
   styleUrls: ['./task-list.component.scss']
 })
 export class TaskListComponent {
-  tasks: Task[] = [
+  tasks = signal<Task[]>([
     {
       id: 1,
-      title: 'Review Angular components',
+      title: 'review angular components',
       description: 'Read through the standalone component examples.',
       status: 'In progress'
     },
@@ -30,7 +30,7 @@ export class TaskListComponent {
       description: 'Try interpolation and property binding in a component.',
       status: 'Done'
     }
-  ];
+  ]);
 
   private nextTaskId = 4;
 
@@ -40,7 +40,13 @@ export class TaskListComponent {
       ...taskDetails
     };
 
-    this.tasks.push(newTask);
+    this.tasks.update((tasks) => [...tasks, newTask]);
     this.nextTaskId++;
+  }
+
+  updateTaskStatus(taskId: number, status: TaskStatus): void {
+    this.tasks.update((tasks) =>
+      tasks.map((task) => task.id === taskId ? { ...task, status } : task)
+    );
   }
 }

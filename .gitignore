@@ -6,6 +6,7 @@ dist/
 coverage/
 .angular/
 out-tsc/
+*.tsbuildinfo
 
 # Local environment and editor files
 .env

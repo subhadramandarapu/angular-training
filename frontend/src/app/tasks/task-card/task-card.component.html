@@ -1,9 +1,25 @@
 <mat-card>
   <mat-card-header>
-    <mat-card-title>{{ task.title }}</mat-card-title>
+    <mat-card-title>{{ task.title | titlecase }}</mat-card-title>
   </mat-card-header>
   <mat-card-content>
     <p>{{ task.description }}</p>
-    <p class="task-status"><strong>Status:</strong> {{ task.status }}</p>
+    <p class="task-status"><strong>Status:</strong> {{ task.status | taskStatusLabel }}</p>
+
+    @if (task.status === 'Done') {
+      <p class="completion-message">This task is complete.</p>
+    }
+
+    @switch (task.status) {
+      @case ('Not started') {
+        <button mat-button type="button" (click)="changeStatus()">Start task</button>
+      }
+      @case ('In progress') {
+        <button mat-button type="button" (click)="changeStatus()">Mark as done</button>
+      }
+      @case ('Done') {
+        <button mat-button type="button" (click)="changeStatus()">Reopen task</button>
+      }
+    }
   </mat-card-content>
 </mat-card>

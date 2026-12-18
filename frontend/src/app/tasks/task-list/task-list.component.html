@@ -8,11 +8,14 @@
     <app-task-form (taskAdded)="addTask($event)" />
 
     <section class="task-list" aria-labelledby="task-list-heading">
-      <h2 id="task-list-heading">Tasks</h2>
+      <h2 id="task-list-heading">Tasks ({{ tasks().length }})</h2>
 
       <div class="task-cards">
-        @for (task of tasks; track task.id) {
-          <app-task-card [task]="task" />
+        @for (task of tasks(); track task.id) {
+          <app-task-card
+            [task]="task"
+            (statusChanged)="updateTaskStatus(task.id, $event)"
+          />
         } @empty {
           <p>No tasks yet. Add one using the form.</p>
         }
