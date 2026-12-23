@@ -1,1 +1,18 @@
-<app-task-list />
+<nav class="tabs" aria-label="Task tracker pages">
+  <a
+    routerLink="/tasks/new"
+    routerLinkActive="active-tab"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    Add task
+  </a>
+  <a
+    routerLink="/tasks"
+    routerLinkActive="active-tab"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    Task list
+  </a>
+</nav>
+
+<router-outlet />

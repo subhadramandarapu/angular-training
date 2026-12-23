@@ -4,6 +4,19 @@
 
 .task-status {
   margin-bottom: 0;
+  border-radius: 4px;
+}
+
+.status-not-started {
+  color: #795548;
+}
+
+.status-in-progress {
+  color: #0d47a1;
+}
+
+.status-done {
+  color: #1b5e20;
 }
 
 .completion-message {

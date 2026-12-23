@@ -1,0 +1,12 @@
+<main class="task-detail">
+  @if (task; as currentTask) {
+    <h1>{{ currentTask.title }}</h1>
+    <p>{{ currentTask.description }}</p>
+    <p><strong>Status:</strong> {{ currentTask.status }}</p>
+  } @else {
+    <h1>Task not found</h1>
+    <p>There is no task with this ID.</p>
+  }
+
+  <a routerLink="/tasks">Back to task list</a>
+</main>

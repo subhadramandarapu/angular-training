@@ -4,22 +4,22 @@
     <p>A simple place to keep track of the team's training tasks.</p>
   </header>
 
-  <div class="task-layout">
-    <app-task-form (taskAdded)="addTask($event)" />
+  <section class="task-list" aria-labelledby="task-list-heading">
+    <h2 id="task-list-heading">Tasks ({{ taskService.tasks().length }})</h2>
+    <p>In progress: {{ taskSummaryService.countByStatus(taskService.tasks(), 'In progress') }}</p>
 
-    <section class="task-list" aria-labelledby="task-list-heading">
-      <h2 id="task-list-heading">Tasks ({{ tasks().length }})</h2>
+    <div class="task-cards">
+      <ng-container *ngIf="taskService.tasks().length > 0; else emptyTasks">
+        <app-task-card
+          *ngFor="let task of taskService.tasks()"
+          [task]="task"
+          (statusChanged)="updateTaskStatus(task.id, $event)"
+        />
+      </ng-container>
 
-      <div class="task-cards">
-        @for (task of tasks(); track task.id) {
-          <app-task-card
-            [task]="task"
-            (statusChanged)="updateTaskStatus(task.id, $event)"
-          />
-        } @empty {
-          <p>No tasks yet. Add one using the form.</p>
-        }
-      </div>
-    </section>
-  </div>
+      <ng-template #emptyTasks>
+        <p>No tasks yet. Add one using the form.</p>
+      </ng-template>
+    </div>
+  </section>
 </main>

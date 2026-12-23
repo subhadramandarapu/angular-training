@@ -4,11 +4,22 @@
   </mat-card-header>
   <mat-card-content>
     <p>{{ task.description }}</p>
-    <p class="task-status"><strong>Status:</strong> {{ task.status | taskStatusLabel }}</p>
+    <p
+      class="task-status"
+      [ngClass]="{
+        'status-not-started': task.status === 'Not started',
+        'status-in-progress': task.status === 'In progress',
+        'status-done': task.status === 'Done'
+      }"
+      [appTaskStatusHighlight]="task.status"
+    >
+      <strong [ngStyle]="{ color: task.status === 'Done' ? '#2e7d32' : '#333' }">Status:</strong>
+      {{ task.status | taskStatusLabel }}
+    </p>
 
-    @if (task.status === 'Done') {
-      <p class="completion-message">This task is complete.</p>
-    }
+    <p *ngIf="task.status === 'Done'" class="completion-message">
+      This task is complete.
+    </p>
 
     @switch (task.status) {
       @case ('Not started') {
@@ -21,5 +32,7 @@
         <button mat-button type="button" (click)="changeStatus()">Reopen task</button>
       }
     }
+
+    <a mat-button [routerLink]="['/tasks', task.id]">View task details</a>
   </mat-card-content>
 </mat-card>
