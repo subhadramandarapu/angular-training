@@ -15,12 +15,14 @@ npm install
 npm run start:dev
 ```
 
-The API listens on `http://localhost:3000` by default:
+The API listens on `http://localhost:3001` by default:
 
 - `GET /api/health` — health check
 - `GET /api/hello` — example response
+- `GET /api/tasks` — list tasks held in backend memory
+- `POST /api/tasks` — add a task to backend memory
 
-Set `PORT` to use a different backend port.
+Tasks are stored in memory and reset when the backend restarts. Set `PORT` to use a different backend port.
 
 ## Run the frontend
 
@@ -32,7 +34,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:4300`. The Angular dev-server proxy forwards `/api` requests to `http://localhost:3000`.
+Open `http://localhost:4300`. The task form uses reactive forms with required and minimum-length validation. The task list loads tasks using `HttpClient` GET, and submitting the form sends a POST request. The Angular dev-server proxy forwards `/api` requests to `http://localhost:3001`.
 
 ## Project layout
 
@@ -41,4 +43,4 @@ backend/   NestJS API
 frontend/  Angular Material application
 ```
 
-The frontend home page checks the backend health endpoint. Use it as a base for training exercises involving Angular components, routing, services, and HTTP APIs.
+Use this starter for training exercises involving Angular components, forms, routing, services, and HTTP APIs.

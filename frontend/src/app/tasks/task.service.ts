@@ -1,41 +1,30 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
+import { Observable } from 'rxjs';
 import { Task, TaskStatus } from './task.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TaskService {
-  readonly tasks = signal<Task[]>([
-    {
-      id: 1,
-      title: 'review angular components',
-      description: 'Read through the standalone component examples.',
-      status: 'In progress'
-    },
-    {
-      id: 2,
-      title: 'Prepare training notes',
-      description: 'Write down questions for the next team session.',
-      status: 'Not started'
-    },
-    {
-      id: 3,
-      title: 'Practise data binding',
-      description: 'Try interpolation and property binding in a component.',
-      status: 'Done'
-    }
-  ]);
+  readonly tasks = signal<Task[]>([]);
 
-  private nextTaskId = 4;
+  constructor(private readonly http: HttpClient) {}
 
-  addTask(taskDetails: Omit<Task, 'id'>): void {
-    const newTask: Task = {
-      id: this.nextTaskId,
-      ...taskDetails
-    };
+  getTasks(): Observable<Task[]> {
+    return this.http.get<Task[]>('/api/tasks');
+  }
 
-    this.tasks.update((tasks) => [...tasks, newTask]);
-    this.nextTaskId++;
+  createTask(taskDetails: Omit<Task, 'id'>): Observable<Task> {
+    return this.http.post<Task>('/api/tasks', taskDetails);
+  }
+
+  setTasks(tasks: Task[]): void {
+    this.tasks.set(tasks);
+  }
+
+  addTask(task: Task): void {
+    this.tasks.update((tasks) => [...tasks, task]);
   }
 
   updateTaskStatus(taskId: number, status: TaskStatus): void {

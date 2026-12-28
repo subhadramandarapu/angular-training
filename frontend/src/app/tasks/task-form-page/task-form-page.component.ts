@@ -12,13 +12,23 @@ import { TaskFormComponent } from '../task-form/task-form.component';
   styleUrls: ['./task-form-page.component.scss']
 })
 export class TaskFormPageComponent {
+  saveError = '';
+
   constructor(
     private readonly taskService: TaskService,
     private readonly router: Router
   ) {}
 
   addTask(taskDetails: Omit<Task, 'id'>): void {
-    this.taskService.addTask(taskDetails);
-    void this.router.navigateByUrl('/tasks');
+    this.saveError = '';
+    this.taskService.createTask(taskDetails).subscribe({
+      next: (task) => {
+        this.taskService.addTask(task);
+        void this.router.navigateByUrl('/tasks');
+      },
+      error: () => {
+        this.saveError = 'Could not save the task. Make sure the backend is running and try again.';
+      }
+    });
   }
 }

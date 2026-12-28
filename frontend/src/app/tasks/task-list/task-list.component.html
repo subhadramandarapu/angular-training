@@ -8,18 +8,24 @@
     <h2 id="task-list-heading">Tasks ({{ taskService.tasks().length }})</h2>
     <p>In progress: {{ taskSummaryService.countByStatus(taskService.tasks(), 'In progress') }}</p>
 
-    <div class="task-cards">
-      <ng-container *ngIf="taskService.tasks().length > 0; else emptyTasks">
-        <app-task-card
-          *ngFor="let task of taskService.tasks()"
-          [task]="task"
-          (statusChanged)="updateTaskStatus(task.id, $event)"
-        />
-      </ng-container>
+    @if (isLoading) {
+      <p>Loading tasks...</p>
+    } @else if (loadError) {
+      <p role="alert">{{ loadError }}</p>
+    } @else {
+      <div class="task-cards">
+        <ng-container *ngIf="taskService.tasks().length > 0; else emptyTasks">
+          <app-task-card
+            *ngFor="let task of taskService.tasks()"
+            [task]="task"
+            (statusChanged)="updateTaskStatus(task.id, $event)"
+          />
+        </ng-container>
 
-      <ng-template #emptyTasks>
-        <p>No tasks yet. Add one using the form.</p>
-      </ng-template>
-    </div>
+        <ng-template #emptyTasks>
+          <p>No tasks yet. Add one using the form.</p>
+        </ng-template>
+      </div>
+    }
   </section>
 </main>

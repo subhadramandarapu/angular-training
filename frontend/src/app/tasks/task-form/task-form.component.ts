@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -11,7 +11,7 @@ import { Task, TaskStatus } from '../task.model';
   selector: 'app-task-form',
   standalone: true,
   imports: [
-    FormsModule,
+    ReactiveFormsModule,
     MatButtonModule,
     MatCardModule,
     MatFormFieldModule,
@@ -24,24 +24,32 @@ import { Task, TaskStatus } from '../task.model';
 export class TaskFormComponent {
   @Output() taskAdded = new EventEmitter<Omit<Task, 'id'>>();
 
-  title = '';
-  description = '';
-  status: TaskStatus = 'Not started';
+  taskForm = new FormGroup({
+    title: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(3)]
+    }),
+    description: new FormControl('', { nonNullable: true }),
+    status: new FormControl<TaskStatus>('Not started', { nonNullable: true })
+  });
 
   addTask(): void {
-    const trimmedTitle = this.title.trim();
-    if (!trimmedTitle) {
+    if (this.taskForm.invalid) {
+      this.taskForm.markAllAsTouched();
       return;
     }
 
+    const formValue = this.taskForm.getRawValue();
     this.taskAdded.emit({
-      title: trimmedTitle,
-      description: this.description.trim(),
-      status: this.status
+      title: formValue.title.trim(),
+      description: formValue.description.trim(),
+      status: formValue.status
     });
 
-    this.title = '';
-    this.description = '';
-    this.status = 'Not started';
+    this.taskForm.reset({
+      title: '',
+      description: '',
+      status: 'Not started'
+    });
   }
 }

@@ -4,5 +4,9 @@
     <p>Enter task details, then open the Task list tab to see all tasks.</p>
   </header>
 
+  @if (saveError) {
+    <p role="alert">{{ saveError }}</p>
+  }
+
   <app-task-form (taskAdded)="addTask($event)" />
 </main>

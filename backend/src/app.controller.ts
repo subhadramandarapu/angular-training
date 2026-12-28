@@ -1,5 +1,6 @@
-import { Controller, Get } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import { AppService } from './app.service';
+import { CreateTask, Task } from './task.model';
 
 @Controller()
 export class AppController {
@@ -13,5 +14,15 @@ export class AppController {
   @Get('hello')
   getHello(): { message: string } {
     return this.appService.getHello();
+  }
+
+  @Get('tasks')
+  getTasks(): Task[] {
+    return this.appService.getTasks();
+  }
+
+  @Post('tasks')
+  createTask(@Body() taskDetails: CreateTask): Task {
+    return this.appService.createTask(taskDetails);
   }
 }
